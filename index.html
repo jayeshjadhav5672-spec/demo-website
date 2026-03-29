@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Snickerdoodle Coffeeworks — Ambernath's finest luxury café serving handcrafted espresso, artisan food, thin-crust pizzas, brownie sundaes & more. 4.4★ rated by 1,860+ happy customers.">
+    <meta name="keywords"
+        content="Snickerdoodle Coffeeworks, luxury cafe Ambernath, specialty coffee, artisan food, cold brew, espresso bar, brownie sundae, nachos, pizza, cafe near me, best cafe Ambernath, coffeeworks">
+    <meta name="author" content="Snickerdoodle Coffeeworks">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://your-site-url.com/">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Snickerdoodle Coffeeworks - Luxury Cafe">
+    <meta property="og:description"
+        content="Where Every Sip Tells A Story. Handcrafted coffee & artisan food in the heart of Ambernath. 4.4★ · 1,860+ Reviews.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://your-site-url.com/">
+    <meta property="og:image" content="https://your-site-url.com/preview.jpg">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Snickerdoodle Coffeeworks - Luxury Cafe">
+    <meta name="twitter:description"
+        content="Where Every Sip Tells A Story. Handcrafted coffee & artisan food in the heart of Ambernath. 4.4★ · 1,860+ Reviews.">
+    <meta name="twitter:image" content="https://your-site-url.com/preview.jpg">
+
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="PASTE_YOUR_CODE_HERE">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snickerdoodle Coffeeworks - Luxury Cafe</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --void: #0A0705;
+            --espresso: #1C0F0A;
+            --roast: #2D1810;
+            --caramel: #C17F45;
+            --gold: #E8B86D;
+            --cream: #FAF6F1;
+            --mist: #9E8E82;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--void);
+            color: var(--cream);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--void);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--roast);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--caramel);
+        }
+
+        h1,
+        h2,
+        h3,
+        .heading {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .mono {
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* Cursor */
+        .cursor-inner,
+        .cursor-outer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            display: none;
+            /* enabled via JS on desktop only */
+        }
+
+        .cursor-inner {
+            width: 8px;
+            height: 8px;
+            background-color: var(--caramel);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+
+        .cursor-outer {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--caramel);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+        }
+
+        /* When hovering over buttons */
+        .cursor-inner.hover-btn {
+            width: 0;
+            height: 0;
+            opacity: 0;
+        }
+
+        .cursor-outer.hover-btn {
+            width: 80px;
+            height: 40px;
+            border-radius: 20px;
+            background-color: rgba(193, 127, 69, 0.15);
+            border-color: var(--caramel);
+        }
+
+        /* Loader */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background-color: var(--void);
+            z-index: 10001;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loader-title {
+            font-size: 52px;
+            font-weight: 300;
+            color: var(--cream);
+            margin-bottom: 20px;
+        }
+
+        .loader-line {
+            height: 1px;
+            background-color: var(--caramel);
+            width: 0px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.4s, backdrop-filter 0.4s;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 7, 5, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(193, 127, 69, 0.1);
+        }
+
+        .logo {
+            font-size: 14px;
+            color: var(--caramel);
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--mist);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--caramel);
+        }
+
+        .btn-reserve {
+            border: 1px solid var(--caramel);
+            color: var(--caramel);
+            padding: 8px 24px;
+            font-size: 11px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s;
+            letter-spacing: 0.15em;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .btn-reserve:hover {
+            background: var(--caramel);
+            color: var(--void);
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10vw;
+            background: radial-gradient(circle at center, var(--espresso) 0%, var(--void) 100%);
+        }
+
+        .steam {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.15;
+            background: url('https://www.transparenttextures.com/patterns/dust.png');
+            animation: drift 60s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translateY(0) scale(1.1);
+            }
+
+            100% {
+                transform: translateY(-500px) scale(1.1);
+            }
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .hero-heading {
+            font-size: 80px;
+            line-height: 1.05;
+            font-weight: 300;
+            margin-bottom: 24px;
+        }
+
+        .hero-heading span {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-heading span i {
+            display: block;
+            font-style: italic;
+            color: var(--caramel);
+            transform: translateY(100%);
+            opacity: 0;
+        }
+
+        .hero-heading span b {
+            display: block;
+            font-weight: 300;
+            transform: translateY(100%);
+            opacity: 0;
+        }
+
+        .hero-subtext {
+            font-size: 16px;
+            color: var(--mist);
+            font-weight: 300;
+            opacity: 0;
+            max-width: 400px;
+        }
+
+        .hero-card {
+            z-index: 2;
+            background: rgba(28, 15, 10, 0.6);
+            border: 1px solid rgba(193, 127, 69, 0.2);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .hero-rating-star {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .hero-rating-score {
+            font-size: 48px;
+            color: var(--caramel);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .hero-rating-text {
+            font-size: 14px;
+            color: var(--cream);
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+
+        .hero-rating-loc {
+            font-size: 10px;
+            color: var(--mist);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        /* General Section */
+        section {
+            padding: 120px 10vw;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-tag {
+            font-size: 11px;
+            color: var(--caramel);
+            letter-spacing: 0.2em;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 56px;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .section-title i {
+            color: var(--caramel);
+        }
+
+        .section-desc {
+            font-size: 14px;
+            color: var(--mist);
+            max-width: 500px;
+            margin: 0 auto;
+            margin-top: 16px;
+            font-weight: 300;
+        }
+
+        /* Menu Tabs */
+        .menu-topbar {
+            position: sticky;
+            top: 72px;
+            z-index: 90;
+            background: var(--void);
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(193, 127, 69, 0.1);
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .menu-tabs {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .menu-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .menu-tab {
+            background: none;
+            border: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--mist);
+            cursor: none;
+            padding-bottom: 8px;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .menu-tab:hover {
+            color: var(--cream);
+        }
+
+        .menu-tab.active {
+            color: var(--caramel);
+            border-bottom-color: var(--caramel);
+        }
+
+        .menu-search-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        .menu-search {
+            background: rgba(193, 127, 69, 0.05);
+            border: 1px solid rgba(193, 127, 69, 0.15);
+            border-radius: 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            color: var(--cream);
+            padding: 10px 16px;
+            width: 100%;
+            max-width: 320px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .menu-search::placeholder {
+            color: var(--mist);
+        }
+
+        .menu-search:focus {
+            border-color: rgba(193, 127, 69, 0.4);
+        }
+
+        /* Menu Grid */
+        .menu-category {
+            transition: opacity 0.4s ease;
+        }
+
+        .subsection-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 48px 0 32px;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background-color: rgba(193, 127, 69, 0.2);
+        }
+
+        .subsection-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            color: var(--caramel);
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .menu-item-card {
+            background: var(--roast);
+            border: 1px solid rgba(193, 127, 69, 0.12);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: opacity 0.25s, transform 0.25s;
+        }
+
+        .menu-item-card.hidden {
+            display: none;
+        }
+
+        .menu-item-card.hide-anim {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+        }
+
+        .menu-top {
+            height: 120px;
+            background: linear-gradient(135deg, rgba(193, 127, 69, 0.2), rgba(45, 24, 16, 0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transform: translateZ(20px);
+        }
+
+        .menu-emoji {
+            font-size: 48px;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            font-size: 9px;
+            color: var(--caramel);
+            border: 1px solid var(--caramel);
+            padding: 4px 8px;
+            border-radius: 12px;
+            letter-spacing: 0.15em;
+        }
+
+        .menu-body {
+            padding: 20px;
+            transform: translateZ(10px);
+            display: flex;
+            flex-direction: column;
+            height: calc(100% - 120px);
+        }
+
+        .menu-item-name {
+            font-size: 21px;
+            color: var(--cream);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .kcal-badge {
+            font-size: 10px;
+            color: var(--mist);
+            margin-left: 8px;
+            font-weight: normal;
+            vertical-align: middle;
+        }
+
+        .menu-item-desc {
+            font-size: 12px;
+            color: var(--mist);
+            flex-grow: 1;
+            margin-bottom: 24px;
+        }
+
+        .menu-price {
+            font-size: 15px;
+            color: var(--caramel);
+            font-weight: 500;
+        }
+
+        .menu-addon {
+            text-align: center;
+            color: var(--mist);
+            font-size: 11px;
+            font-style: italic;
+            margin-top: 40px;
+        }
+
+        /* Story Section */
+        #story {
+            background: linear-gradient(to bottom, var(--void) 0%, var(--espresso) 100%);
+        }
+
+        .story-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .stat-num {
+            font-size: 40px;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--caramel);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--mist);
+            margin-top: 8px;
+        }
+
+        .story-card {
+            background: url("https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80") center/cover;
+            height: 500px;
+            border-radius: 16px;
+            border: 1px solid rgba(193, 127, 69, 0.3);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .story-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--void), transparent);
+        }
+
+        .story-card-text {
+            position: absolute;
+            bottom: 32px;
+            left: 32px;
+            z-index: 2;
+            font-size: 32px;
+            transform: translateZ(40px);
+            color: var(--cream);
+        }
+
+        /* Reviews Section */
+        #reviews {
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .giant-rating {
+            margin-bottom: 64px;
+        }
+
+        .giant-score {
+            font-size: 96px;
+            line-height: 1;
+            margin-bottom: 16px;
+            color: var(--caramel);
+        }
+
+        .giant-stars {
+            font-size: 24px;
+            color: var(--gold);
+            letter-spacing: 4px;
+            margin-bottom: 16px;
+        }
+
+        .giant-sub {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--mist);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 80px;
+        }
+
+        .review-card {
+            background: var(--roast);
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid rgba(193, 127, 69, 0.1);
+            text-align: left;
+            transform-style: preserve-3d;
+        }
+
+        .review-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            transform: translateZ(20px);
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--caramel);
+            color: var(--void);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+        }
+
+        .review-name {
+            font-size: 16px;
+            color: var(--cream);
+            font-weight: 500;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 12px;
+        }
+
+        .review-body {
+            font-size: 15px;
+            font-style: italic;
+            color: var(--cream);
+            margin-bottom: 24px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .review-bottom {
+            font-size: 11px;
+            color: var(--mist);
+            text-align: right;
+        }
+
+        .marquee-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            margin-top: 40px;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: scroll-left 40s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        .marquee-track.reverse {
+            animation: scroll-right 40s linear infinite;
+        }
+
+        .marquee-item {
+            font-size: 12px;
+            margin: 0 32px;
+            color: var(--caramel);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            white-space: nowrap;
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-right {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--espresso);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-card {
+            background: var(--void);
+            border: 1px solid rgba(193, 127, 69, 0.2);
+            padding: 48px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            transform-style: preserve-3d;
+        }
+
+        .contact-title {
+            font-size: 32px;
+            margin-bottom: 32px;
+            transform: translateZ(30px);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            color: var(--mist);
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        .contact-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.3s;
+            transform: translateZ(20px);
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .contact-btn:hover {
+            transform: translateZ(20px) scale(1.02);
+        }
+
+        .btn-wa {
+            background: #25D366;
+        }
+
+        .btn-zomato {
+            background: #E23744;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 10vw;
+            border-top: 1px solid rgba(193, 127, 69, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--cream);
+        }
+
+        .footer-center {
+            text-align: center;
+            font-size: 12px;
+            color: var(--mist);
+        }
+
+        .footer-right {
+            text-align: right;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--caramel);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .story-container {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .footer-right {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-heading {
+                font-size: 56px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 80px 5vw;
+            }
+
+            .hero-content {
+                margin-top: 80px;
+            }
+
+            #hero {
+                flex-direction: column;
+                justify-content: center;
+                gap: 40px;
+            }
+        }
+
+        /* Disable cursor overrides on touch */
+        @media (hover: none) and (pointer: coarse) {
+
+            .cursor-inner,
+            .cursor-outer {
+                display: none !important;
+            }
+
+            body,
+            .menu-tab,
+            a,
+            button,
+            input {
+                cursor: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div class="loader">
+        <div class="loader-title">Snickerdoodle</div>
+        <div class="loader-line"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-inner"></div>
+    <div class="cursor-outer"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo mono">SC</div>
+        <div class="nav-links mono">
+            <a href="#menu" class="nav-link cursor-hover">Menu</a>
+            <a href="#story" class="nav-link cursor-hover">Story</a>
+            <a href="#reviews" class="nav-link cursor-hover">Reviews</a>
+            <a href="#contact" class="nav-link cursor-hover">Visit</a>
+            <a href="#contact" class="btn-reserve cursor-hover">Reserve</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="steam"></div>
+        <div class="hero-content">
+            <h1 class="hero-heading">
+                <span><b>Where Every</b></span>
+                <span><i>Sip Tells</i></span>
+                <span><b>A Story.</b></span>
+            </h1>
+            <p class="hero-subtext">Handcrafted coffee & artisan food in the heart of Ambernath.</p>
+        </div>
+        <div class="hero-card tilt-card cursor-hover">
+            <div class="hero-rating-star">★</div>
+            <div class="hero-rating-score heading">4.4</div>
+            <div class="hero-rating-text">1,860+ Happy Customers</div>
+            <div class="hero-rating-loc mono">Ambernath's Finest Café</div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu">
+        <div class="section-header GSAP-reveal">
+            <div class="section-tag mono">— OUR MENU</div>
+            <h2 class="section-title">Crafted with <br><i>Intention.</i></h2>
+            <p class="section-desc">Every item made fresh. Nothing from a packet. Ever.</p>
+        </div>
+
+        <div class="menu-topbar GSAP-reveal">
+            <div class="menu-tabs mono">
+                <button class="menu-tab cursor-hover active" data-category="all">All</button>
+                <button class="menu-tab cursor-hover" data-category="coffee">Coffee</button>
+                <button class="menu-tab cursor-hover" data-category="virgin">Virgin Bar</button>
+                <button class="menu-tab cursor-hover" data-category="chai">Chai & More</button>
+                <button class="menu-tab cursor-hover" data-category="food">Food</button>
+                <button class="menu-tab cursor-hover" data-category="pizza">Pizza</button>
+                <button class="menu-tab cursor-hover" data-category="mindful">Mindful</button>
+                <button class="menu-tab cursor-hover" data-category="desserts">Desserts</button>
+            </div>
+            <div class="menu-search-wrapper">
+                <input type="text" class="menu-search cursor-hover" placeholder="search menu..." id="searchInput">
+            </div>
+        </div>
+
+        <div id="menu-container">
+            <!-- Rendered by JS -->
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story">
+        <div class="story-container">
+            <div class="story-content GSAP-reveal">
+                <div class="section-tag mono">— OUR STORY</div>
+                <h2 class="section-title" style="margin-bottom:24px;">Brewing Since<br><i>2021</i></h2>
+                <p style="color:var(--mist); margin-bottom: 24px;">We started with a simple idea: serve the finest
+                    artisan coffee and handcrafted food without the pretension. Every ingredient is chosen with purpose,
+                    and every cup is poured with passion.</p>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-num counter" data-target="10000">0</div>
+                        <div class="stat-label mono">Cups Poured</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num counter" data-target="1860">0</div>
+                        <div class="stat-label mono">Reviews</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num">4.4<span style="font-size: 24px; color:var(--gold);">★</span></div>
+                        <div class="stat-label mono">Avg Rating</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num">1</div>
+                        <div class="stat-label mono">Focus: Quality</div>
+                    </div>
+                </div>
+            </div>
+            <div class="story-card tilt-card cursor-hover GSAP-reveal">
+                <div class="story-card-text heading">Snickerdoodle</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+        <div class="giant-rating GSAP-reveal">
+            <div class="giant-score heading">4.4</div>
+            <div class="giant-stars">★★★★★</div>
+            <div class="giant-sub mono">Based on Google Reviews</div>
+        </div>
+
+        <div class="reviews-grid GSAP-reveal">
+            <div class="review-card tilt-card cursor-hover">
+                <div class="review-top">
+                    <div class="review-avatar">RS</div>
+                    <div>
+                        <div class="review-name">Rohit S.</div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="review-body">"Best café in Ambernath. The brownie sundae is absolutely divine. Must visit!"
+                </div>
+                <div class="review-bottom mono">— via Google</div>
+            </div>
+            <div class="review-card tilt-card cursor-hover">
+                <div class="review-top">
+                    <div class="review-avatar">PM</div>
+                    <div>
+                        <div class="review-name">Priya M.</div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="review-body">"Peach iced tea is a game changer. Loved the vibe and the coffee here."</div>
+                <div class="review-bottom mono">— via Google</div>
+            </div>
+            <div class="review-card tilt-card cursor-hover">
+                <div class="review-top">
+                    <div class="review-avatar">AT</div>
+                    <div>
+                        <div class="review-name">Aakash T.</div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="review-body">"Loaded nachos were incredible. Hidden gem of Ambernath — great ambience!"
+                </div>
+                <div class="review-bottom mono">— via Google</div>
+            </div>
+        </div>
+
+        <div class="marquee-wrapper GSAP-reveal">
+            <div class="marquee-track">
+                <span class="marquee-item mono">★ Amazing Coffee</span>
+                <span class="marquee-item mono">★ Best Nachos</span>
+                <span class="marquee-item mono">★ Love the Vibe</span>
+                <span class="marquee-item mono">★ Must Visit</span>
+                <span class="marquee-item mono">★ So Cozy</span>
+                <span class="marquee-item mono">★ Amazing Coffee</span>
+                <span class="marquee-item mono">★ Best Nachos</span>
+                <span class="marquee-item mono">★ Love the Vibe</span>
+            </div>
+            <div class="marquee-track reverse">
+                <span class="marquee-item mono">★ Great Service</span>
+                <span class="marquee-item mono">★ Best in Town</span>
+                <span class="marquee-item mono">★ Incredible Food</span>
+                <span class="marquee-item mono">★ Will Return</span>
+                <span class="marquee-item mono">★ Hidden Gem</span>
+                <span class="marquee-item mono">★ Great Service</span>
+                <span class="marquee-item mono">★ Best in Town</span>
+                <span class="marquee-item mono">★ Incredible Food</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="section-tag mono">— VISIT US</div>
+        <div class="contact-card tilt-card GSAP-reveal">
+            <h2 class="contact-title heading">Snickerdoodle <br><i>Coffeeworks</i></h2>
+            <div class="contact-info">
+                <div>📍 Shop No. 3, Swami Samarth Chowk,<br>Ambernath East, Maharashtra</div>
+                <div>📞 +91 93223 36207</div>
+                <div>🕐 Mon–Sun: 4:00 PM – 11:00 PM</div>
+            </div>
+            <a href="#" class="contact-btn btn-wa cursor-hover mono">Chat on WhatsApp</a>
+            <a href="#" class="contact-btn btn-zomato cursor-hover mono" style="margin-top: 12px;">Order on Zomato</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Snickerdoodle</div>
+        <div class="footer-center">Where Every Sip Tells A Story.</div>
+        <div class="footer-right mono">Crafted by Dev Core Solutions</div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        // 1. Data Structure
+        const menuData = [
+            {
+                category: "coffee", sub: "BLACK", emoji: "☕", items: [
+                    { name: "Espresso", desc: "Freshly ground coffee, 30ml espresso shot", price: "₹49", pop: false },
+                    { name: "Doppio", desc: "Freshly ground coffee, 60ml espresso shot", price: "₹79", pop: false },
+                    { name: "Hot/Iced Americano", desc: "Double espresso shot with hot/iced water", price: "₹89", pop: false },
+                    { name: "Cold Brew", emoji: "🧊", desc: "House cold brew, brewed over 16 hours", price: "₹129", pop: true },
+                    { name: "Vietnamese Cold Brew", emoji: "🧊", desc: "House cold brew topped with condensed milk", price: "₹149", pop: false },
+                    { name: "Coffee Tonic", emoji: "🥤", desc: "Indian tonic water with espresso/cold brew", price: "₹230", pop: false },
+                    { name: "Affogato", emoji: "🍨", desc: "Ice cream with double espresso, chocolate sauce and crushed walnuts", price: "₹149", pop: true }
+                ]
+            },
+            {
+                category: "coffee", sub: "MILK", emoji: "☕", items: [
+                    { name: "Macchiato", desc: "Espresso shot topped with a dash of foam", price: "₹150", pop: false },
+                    { name: "Cortado", desc: "Espresso with equal amount of warm milk", price: "₹180", pop: false },
+                    { name: "Flat White", desc: "Espresso, steamed milk, thin microfoam", price: "₹190", pop: false },
+                    { name: "Cappuccino", desc: "Espresso topped with steamed frothy milk", price: "₹129", pop: true },
+                    { name: "Hot/Iced Latte", desc: "Espresso topped with steamed milk", price: "₹129", pop: true },
+                    { name: "Hot/Iced Flavoured Latte", desc: "Vanilla / Irish / Tiramisu / Hazelnut / Caramel — your choice", price: "₹149", pop: false },
+                    { name: "Cafe Mocha", desc: "Cappuccino with dark cocoa", price: "₹149", pop: false },
+                    { name: "White Chocolate Mocha", desc: "Bitter-sweet espresso and white chocolate", price: "₹159", pop: false },
+                    { name: "Acche Din", desc: "Our signature specialty iced coffee", price: "₹230", pop: true }
+                ], addon: "Nutella +30 · Whipped Cream +40"
+            },
+            {
+                category: "virgin", sub: "SIGNATURE COLD COFFEE", emoji: "🥛", items: [
+                    { name: "Asli Coffee", desc: "Instant coffee blended with milk and vanilla ice cream", price: "₹126", pop: true },
+                    { name: "Roasted Hazelnut", desc: "Asli coffee with roasted hazelnut flavour", price: "₹136", pop: false },
+                    { name: "Coffee on the Beach", desc: "Asli coffee with a twist of coconut", price: "₹136", pop: false }
+                ]
+            },
+            {
+                category: "virgin", sub: "ALL ABOUT CHOCOLATE", emoji: "🍫", items: [
+                    { name: "Dark Cocoa", desc: "The classic chocolate milkshake", price: "₹178", pop: false },
+                    { name: "Braaain Freezer", desc: "The perfect chocolate and coffee kick", price: "₹178", pop: true },
+                    { name: "Berry Chocolate", desc: "Dark cocoa, berry puree, vanilla ice cream", price: "₹178", pop: false },
+                    { name: "Too Much Nutella", desc: "There's never too much Nutella!", price: "₹188", pop: false },
+                    { name: "Signature Hot Chocolate", emoji: "☕", desc: "Premium dark couverture 46.5% cocoa, silken milk, chocolate shavings", price: "₹149", pop: true }
+                ]
+            },
+            {
+                category: "virgin", sub: "BROWNIE MILKSHAKES", emoji: "🥤", items: [
+                    { name: "Keechad", desc: "Crushed brownies, milk, vanilla ice cream", price: "₹148", pop: false },
+                    { name: "Mud Island", desc: "Brownie, milk, ice cream, snickers, nutella blended together", price: "₹168", pop: true }
+                ]
+            },
+            {
+                category: "virgin", sub: "MILKSHAKES", emoji: "🥛", items: [
+                    { name: "Oreo", desc: "Oreo cookies, milk, vanilla ice cream", price: "₹148", pop: true },
+                    { name: "KitKat", desc: "Break banta hai!", price: "₹158", pop: false },
+                    { name: "PeachMelon", desc: "Fruity peach, watermelon, milk, ice cream", price: "₹148", pop: false },
+                    { name: "Coconut Fudge", desc: "Refreshing coconut flavoured milkshake", price: "₹148", pop: false }
+                ]
+            },
+            {
+                category: "virgin", sub: "ICE TEA", emoji: "🍵", items: [
+                    { name: "Lemon Iced Tea", desc: "Tangy refreshing blend of lemon and tea", price: "₹126", pop: false },
+                    { name: "Peach Iced Tea", desc: "Lemon tea with a sweet peachy twist", price: "₹126", pop: true },
+                    { name: "Basil Lemon Iced Tea", desc: "Fresh basil muddled with lemon iced tea", price: "₹136", pop: false }
+                ]
+            },
+            {
+                category: "virgin", sub: "MOJITO", emoji: "🥤", items: [
+                    { name: "Classic Mint", desc: "Muddled lemon, mint, mojito soda, sprite", price: "₹126", pop: true },
+                    { name: "Green Apple", desc: "Classic mojito with crisp green apple", price: "₹126", pop: false },
+                    { name: "Watermelon", desc: "Sweet melon with lemon and mint", price: "₹126", pop: false },
+                    { name: "Son of a Peach", desc: "Mojito mint, fruity peach and soda", price: "₹126", pop: false },
+                    { name: "Pink Grapefruit", desc: "Mojito mint, pink grapefruit, ice, soda", price: "₹126", pop: false }
+                ], addon: "Ice cream scoop +30 · Whipped cream +40"
+            },
+            {
+                category: "chai", sub: "CHAI", emoji: "🍵", items: [
+                    { name: "Elaichi Chai", desc: "Elaichi flavoured milk-based tea", price: "₹45", pop: true },
+                    { name: "Lemongrass-Ginger Chai", desc: "Lemongrass-Ginger milk-based tea", price: "₹45", pop: false },
+                    { name: "Ginger Lemon Honey", desc: "Hot water with ginger, lemon and honey", price: "₹89", pop: false },
+                    { name: "Chamomile Tea", desc: "100% Chamomile, 0% Caffeine. Natural stress buster", price: "₹69", pop: false }
+                ]
+            },
+            {
+                category: "chai", sub: "FRAPPE", emoji: "🥤", items: [
+                    { name: "Caramel Frappe", desc: "Double espresso, ice, caramel sauce, whipped cream and caramel drizzle", price: "₹189", pop: true },
+                    { name: "Double Chocolate Frappe", desc: "Double espresso, ice, dark cocoa, whipped cream and chocolate drizzle", price: "₹189", pop: false },
+                    { name: "Chai Latte Frappe", desc: "Elaichi chai, ice, whipped cream, elaichi dust", price: "₹189", pop: false }
+                ]
+            },
+            {
+                category: "chai", sub: "LIT FARE", emoji: "🥤", items: [
+                    { name: "Tangerine Black", desc: "Espresso infused with pulpy orange juice", price: "₹149", pop: false },
+                    { name: "Espresso Tonic", desc: "Espresso, Indian tonic water, ice", price: "₹179", pop: false },
+                    { name: "Espresso Ginger Ale", desc: "Espresso, Ginger Ale, ice", price: "₹179", pop: false },
+                    { name: "Espresso Rum & Cola", desc: "Zero-proof — espresso with impression of rum and cola (non-alcoholic)", price: "₹199", pop: false },
+                    { name: "Espresso Gin & Tonic", desc: "Zero-proof — espresso with impression of gin and tonic (non-alcoholic)", price: "₹199", pop: false }
+                ], addon: "Nutella +30 · Whipped Cream +40"
+            },
+            {
+                category: "food", sub: "FRIES & NIBBLES", emoji: "🍟", items: [
+                    { name: "Salted/Peri Peri Fries", desc: "Classic salted or peri peri masala", price: "₹99", pop: false },
+                    { name: "Cheese Baked Fries", desc: "Fries with homemade cheddar and mozzarella", price: "₹189", pop: true },
+                    { name: "Mac N' Fries", desc: "Fries tossed in peri peri with signature spiced mac and cheese", price: "₹189", pop: false },
+                    { name: "What-a-wow Fries", desc: "Secret spice mix, onion, tomato, jalapeno, olives, tandoori sauce, cheese dressing", price: "₹149", pop: false },
+                    { name: "Pull Apart Garlic Bread", emoji: "🍞", desc: "Garlic butter bun filled with mozzarella", price: "₹149", pop: true },
+                    { name: "Potato Wedges", emoji: "🥔", desc: "Parsley coated wedges with garlic sour cream", price: "₹149", pop: false },
+                    { name: "Cheese Jalapeno Poppers", emoji: "🌶", desc: "10 pieces with homemade garlic sour cream", price: "₹149", pop: false },
+                    { name: "The Ultimate Platter", emoji: "🍽", desc: "Jalapeno poppers, wedges, nachos — three dips included", price: "₹249", pop: true },
+                    { name: "Hell Fries!", emoji: "🔥", desc: "Chatpata masala, bhut jolokia sauce, cheese sauce, chopped jalapenos", price: "₹179", pop: false }
+                ]
+            },
+            {
+                category: "food", sub: "DIGGIN' DIP", emoji: "🥣", items: [
+                    { name: "Mayonnaise / Cheese Dip", desc: "", price: "₹30", pop: false },
+                    { name: "Makhani / Tandoori / Schezwan Dip", desc: "", price: "₹30", pop: false },
+                    { name: "Garlic Sour Cream Dip", desc: "", price: "₹30", pop: false },
+                    { name: "Homemade Salsa Dip", desc: "", price: "₹30", pop: false }
+                ]
+            },
+            {
+                category: "food", sub: "THE ARTISAN BURGER", emoji: "🍔", items: [
+                    { name: "Millennial Burger", desc: "Veg patty, fresh onion, homemade burger mayonnaise", price: "₹99", pop: false },
+                    { name: "Indian Cheeseburger", desc: "Veggie patty, cheddar, crispy fried onions, tangy gherkins", price: "₹179", pop: false },
+                    { name: "Fiery Roasted Paneer", desc: "Makhani gravy, Bhut Jolokia, veggie patty, cheddar, roasted paneer, crispy onions", price: "₹199", pop: true },
+                    { name: "Super Garlic Bros", desc: "Garlic butter bun, nachos, herb patty, cheddar, tangy gherkins", price: "₹179", pop: false },
+                    { name: "Green Mile", desc: "Chilly basil pesto, veggie patty, cheddar, gherkins", price: "₹179", pop: false }
+                ], addon: "Add on: Roasted Paneer / Double Patty +₹49 · Jalapeno/Gherkins/Fried Onion/Cheddar Cheese +₹24"
+            },
+            {
+                category: "food", sub: "SANDWICHES", emoji: "🥪", items: [
+                    { name: "Bombay Masala", desc: "Street style potatoes, masala, veggies with a side of fries", price: "₹139", pop: true },
+                    { name: "Tandoori Paneer", desc: "Paneer marinated in Tandoori sauce", price: "₹149", pop: false },
+                    { name: "Schezwan Paneer", desc: "Paneer marinated in schezwan sauce", price: "₹149", pop: false },
+                    { name: "Overloaded Cheese Grilled", desc: "Cheese sauce, mozzarella, paneer, assorted veggies, grilled to perfection", price: "₹159", pop: false }
+                ]
+            },
+            {
+                category: "pizza", sub: "THIN CRUST PIZZA 10\"", emoji: "🍕", items: [
+                    { name: "Margherita Pizza", desc: "Homemade tomato sauce, premium mozzarella, fresh basil, cherry tomatoes, oregano", price: "₹249", pop: false },
+                    { name: "Desi Swag Pizza", desc: "Mozzarella, jalapenos, olives, onion, capsicum, secret spice mix", price: "₹299", pop: false },
+                    { name: "Videsi Veg Pizza", desc: "Bell peppers, baby corn, zucchini, jalapenos, secret spice mix", price: "₹299", pop: true },
+                    { name: "Paneer Makhani Pizza", desc: "Makhani gravy, mozzarella, paneer, onion, capsicum", price: "₹299", pop: true },
+                    { name: "Peri Peri Paneer Pizza", desc: "Spicy peri peri paneer, onion, capsicum", price: "₹299", pop: false },
+                    { name: "Tandoor-e-Paneer Pizza", desc: "Tandoori paneer, mozzarella, tandoori sauce, onion, capsicum, cherry tomatoes", price: "₹299", pop: false },
+                    { name: "Bianco Pizza", desc: "Garlic butter, mozzarella, basil, olives, oregano", price: "₹299", pop: false }
+                ], addon: "Add on: Double Cheese / Extra Paneer +₹70"
+            },
+            {
+                category: "pizza", sub: "NACHO SAARE", emoji: "🌮", items: [
+                    { name: "Loaded Nachos", desc: "Nacho chips, salsa, cheddar cheese sauce, onion, tomato, jalapenos, sour cream", price: "₹179", pop: true },
+                    { name: "Fries Pe Nacho", desc: "Nacho chips and fries with full nacho loaded toppings", price: "₹189", pop: false },
+                    { name: "Baked Brown Nachos", desc: "Layered nachos baked with cheese and mozzarella, sour cream", price: "₹199", pop: false }
+                ]
+            },
+            {
+                category: "pizza", sub: "MAC N' CHEESE", emoji: "🍝", items: [
+                    { name: "Classic Mac", desc: "Macaroni in homemade cheddar cheese sauce", price: "₹189", pop: false },
+                    { name: "Spiced Mac", desc: "Cheddar cheese macaroni with Indian zing", price: "₹189", pop: false },
+                    { name: "Naked Salsa", desc: "Mac cheese with homemade salsa and crushed nachos topping", price: "₹199", pop: false },
+                    { name: "Cheese Bomb Mac", desc: "Mac cheese topped with abundant premium mozzarella", price: "₹199", pop: true }
+                ]
+            },
+            {
+                category: "mindful", sub: "SALADS", emoji: "🥗", items: [
+                    { name: "Caesar Salad", desc: "Parmesan, toasted bread, lettuce, cherry tomatoes, cream dressing", price: "₹229", pop: false, kcal: "277 KCAL" },
+                    { name: "Greek Salad", desc: "Feta, diced onion, cherry tomatoes, cucumber, olive oil dressing", price: "₹199", pop: false, kcal: "195 KCAL" },
+                    { name: "Summer Pepper Salad", desc: "Paneer, bell peppers, cherry tomatoes, broccoli, sweet onion dressing", price: "₹199", pop: false, kcal: "172 KCAL" },
+                    { name: "Waldorf Salad", desc: "Apple, lettuce, walnuts, peanuts, premium mayo dressing", price: "₹239", pop: false, kcal: "522 KCAL" }
+                ]
+            },
+            {
+                category: "mindful", sub: "SANDWICHES & SMOOTHIES", emoji: "🥪", items: [
+                    { name: "Basil Pesto Cheese", desc: "Whole wheat, basil pesto, potato, tomato, lettuce, cheddar cheese", price: "₹149", pop: true, kcal: "457 KCAL" },
+                    { name: "Roasted Bell Pepper & Feta", desc: "Whole wheat, roasted tomato salsa, bell peppers, feta crumble", price: "₹149", pop: false, kcal: "342 KCAL" },
+                    { name: "Banana-Oat Smoothie", emoji: "🥤", desc: "Banana, oats, milk and nothing else", price: "₹129", pop: false, kcal: "217 KCAL" },
+                    { name: "Choco-Banana Smoothie", emoji: "🥤", desc: "Dark cocoa, banana, milk and nothing else", price: "₹129", pop: false, kcal: "224 KCAL" },
+                    { name: "Choco-Banana-Oat Smoothie", emoji: "🥤", desc: "Dark cocoa, banana, oats, milk", price: "₹129", pop: true, kcal: "338 KCAL" }
+                ], addon: "Plant based milk: Soy Milk +30"
+            },
+            {
+                category: "desserts", sub: "SWEET TREATS", emoji: "🍰", items: [
+                    { name: "Just Brownie", emoji: "🍫", desc: "Signature homemade gooey chocolate brownie", price: "₹99", pop: false },
+                    { name: "The Dark Knight", desc: "Brownie, ice cream, crushed oreo, gems, chocolate sauce drizzle", price: "₹159", pop: true },
+                    { name: "Kitkatish", desc: "Brownie, ice cream, crushed KitKat, chocolate sauce drizzle", price: "₹159", pop: false },
+                    { name: "Snickerdoodle", desc: "Brownie, ice cream, snickers, nutella drizzle — the signature", price: "₹169", pop: true }
+                ], addon: "Ice Cream Scoop · ₹30 (Vanilla or Chocolate)"
+            }
+        ];
+
+        // 2. Render Menu
+        const container = document.getElementById('menu-container');
+        let html = '';
+        menuData.forEach((section, index) => {
+            html += `<div class="menu-category" data-cat-id="${section.category}">
+                        <div class="subsection-divider">
+                            <div class="divider-line"></div>
+                            <div class="subsection-title">— ${section.sub} —</div>
+                            <div class="divider-line"></div>
+                        </div>
+                        <div class="menu-grid">`;
+            section.items.forEach(item => {
+                const itemEmoji = item.emoji || section.emoji;
+                // Precompile text for searching
+                const searchText = (item.name + " " + item.desc).toLowerCase();
+                html += `
+                <div class="menu-item-card tilt-card cursor-hover" data-search="${searchText}" data-category="${section.category}">
+                    <div class="menu-top">
+                        ${item.pop ? `<div class="popular-badge mono">POPULAR</div>` : ''}
+                        <div class="menu-emoji">${itemEmoji}</div>
+                    </div>
+                    <div class="menu-body">
+                        <div class="menu-item-name heading">${item.name} ${item.kcal ? `<span class="kcal-badge mono">${item.kcal}</span>` : ''}</div>
+                        <div class="menu-item-desc">${item.desc}</div>
+                        <div style="flex-grow: 1;"></div>
+                        <div class="menu-price mono">${item.price}</div>
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+            if (section.addon) { html += `<div class="menu-addon mono">${section.addon}</div>`; }
+            html += `</div>`;
+        });
+        container.innerHTML = html;
+
+        // 3. Filtering & Search
+        const tabs = document.querySelectorAll('.menu-tab');
+        const categories = document.querySelectorAll('.menu-category');
+        const searchInput = document.getElementById('searchInput');
+        const allCards = document.querySelectorAll('.menu-item-card');
+
+        // Disable VanillaTilt on touch
+        const isTouch = navigator.maxTouchPoints > 0 || window.matchMedia("(pointer: coarse)").matches;
+        if (!isTouch) {
+            VanillaTilt.init(document.querySelectorAll(".tilt-card"), {
+                max: 10, speed: 500, glare: true, "max-glare": 0.15, scale: 1.04
+            });
+            // Show custom cursor components
+            document.querySelector('.cursor-inner').style.display = 'block';
+            document.querySelector('.cursor-outer').style.display = 'block';
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetCat = tab.getAttribute('data-category');
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                searchInput.value = ''; // clear search
+                filterCards(targetCat, '');
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const activeTab = document.querySelector('.menu-tab.active').getAttribute('data-category');
+            filterCards(activeTab, query);
+        });
+
+        function filterCards(category, query) {
+            categories.forEach(cat => {
+                const catId = cat.getAttribute('data-cat-id');
+                if (category === 'all' || catId === category) {
+                    cat.style.display = 'block';
+                    setTimeout(() => cat.style.opacity = '1', 10);
+                } else {
+                    cat.style.opacity = '0';
+                    setTimeout(() => cat.style.display = 'none', 300);
+                }
+            });
+
+            // individual card filter for Search
+            if (query.length > 0) {
+                allCards.forEach(card => {
+                    const searchData = card.getAttribute('data-search');
+                    if (searchData.includes(query)) {
+                        card.classList.remove('hide-anim');
+                        setTimeout(() => card.classList.remove('hidden'), 250);
+                    } else {
+                        card.classList.add('hide-anim');
+                        setTimeout(() => card.classList.add('hidden'), 250);
+                    }
+                });
+            } else {
+                allCards.forEach(card => {
+                    card.classList.remove('hidden');
+                    setTimeout(() => card.classList.remove('hide-anim'), 10);
+                });
+            }
+        }
+
+        // 4. Cursor Logic
+        if (!isTouch) {
+            const cursorInner = document.querySelector('.cursor-inner');
+            const cursorOuter = document.querySelector('.cursor-outer');
+            let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+            let outerX = mouseX, outerY = mouseY;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX; mouseY = e.clientY;
+                cursorInner.style.transform = `translate(calc(${mouseX}px - 50%), calc(${mouseY}px - 50%))`;
+            });
+
+            gsap.ticker.add(() => {
+                outerX += (mouseX - outerX) * 0.15;
+                outerY += (mouseY - outerY) * 0.15;
+                cursorOuter.style.transform = `translate(calc(${outerX}px - 50%), calc(${outerY}px - 50%))`;
+            });
+
+            // Hover effects
+            const addHover = () => {
+                document.querySelectorAll('.cursor-hover').forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        if (el.tagName === 'A' || el.tagName === 'BUTTON' || el.classList.contains('menu-search')) {
+                            cursorInner.classList.add('hover-btn');
+                            cursorOuter.classList.add('hover-btn');
+                        } else {
+                            cursorInner.style.width = '16px'; cursorInner.style.height = '16px';
+                            cursorOuter.style.width = '56px'; cursorOuter.style.height = '56px';
+                        }
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        cursorInner.classList.remove('hover-btn');
+                        cursorOuter.classList.remove('hover-btn');
+                        cursorInner.style.width = '8px'; cursorInner.style.height = '8px';
+                        cursorOuter.style.width = '32px'; cursorOuter.style.height = '32px';
+                    });
+                });
+            };
+            addHover();
+        }
+
+        // 5. Initialize GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Sequence: Loader -> Hero Reveal
+        const tl = gsap.timeline();
+        tl.to(".loader-line", { width: 120, duration: 1.5, ease: "power2.inOut" })
+            .to(".loader", { opacity: 0, duration: 0.8, display: "none" }, "+=0.3")
+            .to(".hero-heading span b, .hero-heading span i", { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power4.out" }, "-=0.2")
+            .to(".hero-subtext", { opacity: 1, duration: 0.8 }, "-=0.4")
+            .to(".hero-card", { y: 0, opacity: 1, duration: 0.8, ease: "back.out(1.5)" }, "-=0.6");
+
+        // Scroll Navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // Scroll Reveals
+        document.querySelectorAll('.GSAP-reveal').forEach(el => {
+            gsap.fromTo(el,
+                { opacity: 0, y: 50 },
+                { scrollTrigger: { trigger: el, start: "top 85%" }, opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }
+            );
+        });
+
+        // Counter Animations
+        document.querySelectorAll('.counter').forEach(cnt => {
+            const target = parseInt(cnt.getAttribute('data-target'));
+            ScrollTrigger.create({
+                trigger: cnt,
+                start: "top 85%",
+                once: true,
+                onEnter: () => {
+                    gsap.to(cnt, {
+                        innerHTML: target,
+                        duration: 2,
+                        snap: { innerHTML: 1 },
+                        onUpdate: function () {
+                            cnt.innerHTML = Math.round(this.targets()[0].innerHTML).toLocaleString() + "+";
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
